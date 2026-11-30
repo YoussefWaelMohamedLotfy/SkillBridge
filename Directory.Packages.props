@@ -15,6 +15,7 @@
     <PackageVersion Include="Aspire.StackExchange.Redis.DistributedCaching" Version="17.0.0" />
     <PackageVersion Include="BootstrapBlazor" Version="11.1.1" />
     <PackageVersion Include="BootstrapBlazor.BootstrapIcon" Version="11.0.0" />
+    <PackageVersion Include="CommunityToolkit.Aspire.Hosting.Azure.DataApiBuilder" Version="17.0.0" />
     <PackageVersion Include="CommunityToolkit.Aspire.Hosting.Keycloak.Extensions" Version="17.0.0-preview.1.261120-0454" />
     <PackageVersion Include="CommunityToolkit.Aspire.Hosting.Ngrok" Version="17.0.0" />
   </ItemGroup>
@@ -65,9 +66,11 @@
     <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
     <PackageVersion Include="Mediator.Abstractions" Version="3.0.2" />
     <PackageVersion Include="Mediator.SourceGenerator" Version="3.0.2" />
+    <PackageVersion Include="Refit.HttpClientFactory" Version="17.1.0" />
     <PackageVersion Include="Scalar.AspNetCore" Version="2.14.14" />
     <PackageVersion Include="Scalar.AspNetCore.Microsoft" Version="3.1.1" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.37.0.15768" />
+    <PackageVersion Include="XenoAtom.Terminal.UI" Version="3.12.0" />
   </ItemGroup>
   <ItemGroup Label="Marten">
     <PackageVersion Include="Marten" Version="9.62.0" />

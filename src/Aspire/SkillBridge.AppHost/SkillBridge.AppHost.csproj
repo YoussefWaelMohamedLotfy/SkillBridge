@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
 	<OutputType>Exe</OutputType>
@@ -13,11 +13,13 @@
 	  <PackageReference Include="Aspire.Hosting.Keycloak" />
 	  <PackageReference Include="Aspire.Hosting.PostgreSQL" />
 	  <PackageReference Include="Aspire.Hosting.RabbitMQ" />
+	  <PackageReference Include="CommunityToolkit.Aspire.Hosting.Azure.DataApiBuilder" />
 	  <PackageReference Include="CommunityToolkit.Aspire.Hosting.Keycloak.Extensions" />
   </ItemGroup>
 
   <ItemGroup>
 	<ProjectReference Include="..\..\Apps\SkillBridge.Blazor\SkillBridge.Blazor.csproj" />
+	<ProjectReference Include="..\..\Apps\SkillBridge.WebhookDebugger.TUI\SkillBridge.WebhookDebugger.TUI.csproj" />
 	<ProjectReference Include="..\..\Backend\SkillBridge.API\SkillBridge.API.csproj" />
   </ItemGroup>
 

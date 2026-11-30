@@ -50,6 +50,26 @@ var apiMigrations = api.AddEFMigrations("api-migrations", "SkillBridge.Api.Data.
 api.WaitForCompletion(apiMigrations)
     .WithChildRelationship(apiMigrations);
 
+builder
+    .AddDataAPIBuilder("dab", "./dab-config.json")
+    .WithImageTag("latest")
+    .WithReference(skillbridgeDb)
+    .WaitFor(skillbridgeDb)
+    .WaitForCompletion(apiMigrations);
+
+var drawio = builder
+    .AddContainer("drawio", "jgraph/drawio", "latest")
+    .WithHttpEndpoint(port: 8080, targetPort: 8080)
+    .WithLifetime(ContainerLifetime.Persistent);
+
+builder
+    .AddContainer("drawio-mcp", "jgraph/drawio-mcp", "latest")
+    .WithHttpEndpoint(port: 3001, targetPort: 3001)
+    .WithEnvironment("DRAWIO_BASE_URL", "http://localhost:8080")
+    .WithParentRelationship(drawio)
+    .WaitFor(drawio)
+    .WithLifetime(ContainerLifetime.Persistent);
+
 var blazor = builder
     .AddDotnetProject("blazor", "../../Apps/SkillBridge.Blazor/SkillBridge.Blazor.csproj")
     .WithReference(api)
@@ -57,5 +77,13 @@ var blazor = builder
     .WithReference(garnet)
     .WaitFor(api)
     .WaitFor(garnet);
+
+builder
+    .AddDotnetProject("webhook-debugger", "../../Apps/SkillBridge.WebhookDebugger.TUI/SkillBridge.WebhookDebugger.TUI.csproj")
+    .WithReference(api)
+    .WithReference(rabbitmq)
+    .WaitFor(api)
+    .WithTerminal()
+    .WithExplicitStart();
 
 await builder.Build().RunAsync();

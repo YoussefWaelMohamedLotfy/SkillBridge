@@ -8,6 +8,10 @@
                 "mcp"
             ]
         },
+        "drawio": {
+            "type": "http",
+            "url": "http://localhost:3001/mcp"
+        },
         "github": {
             "command": "docker",
             "args": [

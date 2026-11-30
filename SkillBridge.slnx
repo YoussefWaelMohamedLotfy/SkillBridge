@@ -12,6 +12,7 @@
   <Folder Name="/src/" />
   <Folder Name="/src/Apps/">
     <Project Path="src/Apps/SkillBridge.Blazor/SkillBridge.Blazor.csproj" />
+    <Project Path="src/Apps/SkillBridge.WebhookDebugger.TUI/SkillBridge.WebhookDebugger.TUI.csproj" />
   </Folder>
   <Folder Name="/src/Aspire/">
     <Project Path="src/Aspire/SkillBridge.AppHost/SkillBridge.AppHost.csproj" />
@@ -21,6 +22,7 @@
     <Project Path="src/Backend/SkillBridge.API/SkillBridge.API.csproj" />
   </Folder>
   <Folder Name="/src/SDKs/">
+    <Project Path="src/SDKs/SkillBridge.DAB.SDK/SkillBridge.DAB.SDK.csproj" />
     <Project Path="src/SDKs/SkillBridge.SDK/SkillBridge.SDK.csproj" />
   </Folder>
   <Folder Name="/src/Shared/" />
