@@ -8,17 +8,27 @@
                 "mcp"
             ]
         },
-        "pgmcp": {
-            "url": "http://localhost:8083/sse",
-            "type": "http"
-        },
-        "NuGet.Mcp.Server": {
-            "type": "stdio",
-            "command": "dnx",
+        "github": {
+            "command": "docker",
             "args": [
-                "NuGet.Mcp.Server@1.4.15",
-                "--yes"
-            ]
+                "run",
+                "-i",
+                "--rm",
+                "-e",
+                "GITHUB_PERSONAL_ACCESS_TOKEN",
+                "ghcr.io/github/github-mcp-server"
+            ],
+            "env": {
+                "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+            }
         }
+    },
+    "NuGet.Mcp.Server": {
+        "type": "stdio",
+        "command": "dnx",
+        "args": [
+            "NuGet.Mcp.Server@1.4.23",
+            "--yes"
+        ]
     }
 }
