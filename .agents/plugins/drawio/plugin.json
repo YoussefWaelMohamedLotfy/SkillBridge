@@ -1,0 +1,4 @@
+{
+  "name": "drawio",
+  "description": "Local draw.io MCP App server managed by Aspire on Docker (http://localhost:3001/mcp) for interactive in-chat diagrams."
+}
